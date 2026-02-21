@@ -1,0 +1,392 @@
+/* ==========================================
+   RESET & GLOBAL TYPOGRAPHY
+   ========================================== */
+/* Import Poppins font from Google Fonts for a modern look */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* Reset default margins, paddings, and set box-sizing for all elements */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* ==========================================
+   BODY LAYOUT
+   ========================================== */
+/* Full screen layout setup */
+body {
+    background-color: #2D3250;
+    min-height: 100vh; /* Using min-height allows the body to stretch if content is larger than the screen */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px; /* Provides top and bottom spacing if the screen gets too small, allowing it to scroll gracefully */
+    overflow: hidden; /* Prevents the entire page from scrolling */
+}
+
+/* ==========================================
+   MAIN DASHBOARD WRAPPER
+   ========================================== */
+/* The main container holding the sidebar and content area */
+.main-container {
+    width: 96vw; /* Takes up 96% of the viewport width */
+    max-width: 1400px;
+    height: 94vh !important; /* Takes up 94% of the viewport height */
+    background-color: #1b1e42;
+    border-radius: 40px;
+    display: flex;
+    padding: 15px;
+    gap: 10px;
+}
+
+/* ==========================================
+   SIDEBAR STYLES (LEFT PANEL)
+   ========================================== */
+/* Styling for the left navigation menu */
+.sidebar {
+    width: 300px;
+    background: rgba(4, 19, 94, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Corrected 'px' to '1px' */
+    border-radius: 30px;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.05);
+}
+
+/* Brand Logo/Title */
+.logo h2 {
+    color: white;
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 50px;
+    letter-spacing: 1px;
+}
+
+/* Navigation Links Container */
+.nav-menu {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Individual Navigation Item */
+.nav-item {
+    padding: 15px 20px;
+    border-radius: 15px;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Hover effect for navigation links */
+.nav-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Highlight style for the currently active navigation page */
+.nav-item.active {
+    background: linear-gradient(90deg, #1cb5e0 0%, #000851 100%);
+    border: none;
+    box-shadow: 0 0 15px rgba(28, 181, 224, 0.5);
+}
+
+/* Settings/Logout Button pinned to the bottom of the sidebar */
+.settings-btn {
+    margin-top: auto; /* Pushes the button to the bottom */
+    padding: 15px 20px;
+    border-radius: 15px;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: linear-gradient(90deg, #1cb5e0 0%, #000851 100%);
+    box-shadow: 0 0 15px rgba(28, 181, 224, 0.5);
+}
+
+/* ==========================================
+   MAIN CONTENT AREA (RIGHT PANEL)
+   ========================================== */
+/* The light-colored area displaying the actual page content */
+.content-area {
+    flex: 1;
+    background-color: #dbe6fe;
+    border-radius: 30px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header container inside the main content */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+/* Main Page Title */
+.header-title h1 {
+    color: #000;
+    font-size: 24px;
+}
+
+/* Welcome Banner Section */
+.welcome-section { 
+    margin-bottom: 30px; 
+}
+.welcome-section h2 { 
+    font-size: 20px; 
+    color: #000; 
+    margin-bottom: 5px; 
+}
+.welcome-section p { 
+    font-size: 12px; 
+    color: #555; 
+    font-weight: 500; 
+}
+
+/* ==========================================
+   STATISTICS ROW (WIDGETS)
+   ========================================== */
+/* Container for the summary statistic cards */
+.stats-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+/* Individual Statistic Card */
+.stat-card {
+    flex: 1;
+    background: #b1d4fa;
+    padding: 20px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* Content inside the stat card (Icon + Text) */
+.stat-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ==========================================
+   BOTTOM GRID (LISTINGS)
+   ========================================== */
+/* Container for lists like Upcoming Appointments and Medical Records */
+.bottom-grid {
+    display: flex;
+    gap: 20px;
+    flex: 1;
+}
+
+/* Common styles for the list container boxes */
+.upcoming-appointments, .medical-records {
+    flex: 1;
+    background: #b1d4fa;
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* Section titles */
+h3 { 
+    font-size: 14px; 
+    margin-bottom: 20px; 
+}
+.subtitle { 
+    font-size: 10px; 
+    font-weight: 400; 
+    color: #555; 
+}
+
+/* Appointments List Styles */
+.appointment-list { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 15px; 
+}
+.appointment-item {
+    background: #e2f4ff;
+    border-radius: 10px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    font-size: 13px;
+}
+
+/* Decorative circle inside the appointment item */
+.circle {
+    width: 25px;
+    height: 25px;
+    background: #1cb5e0;
+    border-radius: 50%;
+    margin-right: 15px;
+}
+
+/* Medical Records Grid Styles */
+.records-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+.record-card {
+    background: #e2f4ff;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    height: 60px;
+    display: flex;
+    align-items: flex-start;
+}
+
+/* View All Link positioned at the bottom right of the boxes */
+.view-all {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    color: #0056b3;
+    font-size: 12px;
+    text-decoration: none;
+    font-weight: 600;
+}
+.view-all:hover { 
+    text-decoration: underline; 
+}
+
+/* ==========================================
+   HEADER ACTIONS (Notification & Profile)
+   ========================================== */
+/* Container holding both notification and profile sections */
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Interactive Wrappers */
+.notification-wrapper, .profile-dropdown-wrapper {
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Notification Bell Icon */
+.notification-icon {
+    font-size: 20px;
+    color: #333;
+    transition: 0.3s;
+}
+.notification-icon:hover { 
+    color: #1cb5e0; 
+}
+
+/* Red indicator badge for new notifications */
+.badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #ff4b4b;
+    color: white;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* User Profile Details Pill */
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+.profile-info .role { font-size: 12px; font-weight: 600; color: #000; }
+.profile-info .name { font-size: 10px; color: #555; }
+.avatar { font-size: 24px; color: #1cb5e0; }
+
+/* ==========================================
+   DROPDOWN MENUS (Hidden by Default)
+   ========================================== */
+/* Styling for both Notification and Profile Dropdown containers */
+.notification-dropdown, .profile-menu {
+    display: none; /* Initially hidden */
+    position: absolute;
+    top: 50px; /* Distance from the top of the wrapper */
+    right: 0;
+    background: white;
+    color: #333;
+    min-width: 250px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    border-radius: 12px;
+    z-index: 9999; /* Ensure it stays above all other content */
+    overflow: hidden;
+    border: 1px solid #e0e0e0;
+    text-align: left;
+}
+
+/* Utility class applied via JavaScript to toggle visibility */
+.show-dropdown {
+    display: block !important;
+}
+
+/* Dropdown Header */
+.notification-dropdown h4 {
+    padding: 12px 15px;
+    margin: 0;
+    background: #f8f9fa;
+    border-bottom: 1px solid #ddd;
+    font-size: 14px;
+    color: #1b1e42;
+}
+
+/* Dropdown Lists and Items */
+.notification-dropdown ul, .profile-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.notification-dropdown li, .profile-menu li {
+    padding: 12px 15px;
+    font-size: 13px;
+    border-bottom: 1px solid #f1f1f1;
+    cursor: pointer;
+    transition: background 0.2s;
+    color: #333;
+}
+
+.notification-dropdown li:hover, .profile-menu li:hover {
+    background: #e2effe; /* Light blue hover effect */
+}
+
+/* Icons inside the Profile Dropdown */
+.profile-menu li i {
+    margin-right: 10px;
+    color: #1cb5e0;
+    width: 15px;
+    text-align: center;
+}

@@ -1,0 +1,305 @@
+/* ==========================================
+   RESET & GLOBAL TYPOGRAPHY
+   ========================================== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* Basic reset and global font setting */
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Poppins', sans-serif; 
+}
+
+/* ==========================================
+   BODY LAYOUT
+   ========================================== */
+body { 
+    background-color: #2D3250; 
+    min-height: 100vh; /* Using min-height instead of fixed height for flexibility */
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    padding: 40px 20px; /* Provides vertical and horizontal spacing on small screens */
+    overflow: hidden; /* Prevents the entire page from scrolling */
+}
+
+/* ==========================================
+   MAIN WRAPPER & SIDEBAR
+   ========================================== */
+/* The primary container holding the dashboard panels */
+.main-container { 
+    width: 96vw;
+    max-width: 1400px;
+    height: 94vh !important;
+    background-color: #1b1e42;
+    border-radius: 40px;
+    display: flex;
+    padding: 15px;
+    gap: 10px;
+}
+
+/* Sidebar styling with glassmorphism effect */
+.sidebar {
+    width: 300px;
+    background: rgba(4, 19, 94, 0.6);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 30px;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.05);
+}
+
+.logo h2 { 
+    color: white; 
+    text-align: center; 
+    font-weight: 700; 
+    margin-bottom: 50px; 
+    letter-spacing: 1px; 
+}
+
+/* Navigation Menu Links */
+.nav-menu { list-style: none; display: flex; flex-direction: column; gap: 15px; }
+
+.nav-item { 
+    padding: 15px 20px; 
+    border-radius: 15px; 
+    color: white; 
+    font-size: 14px; 
+    cursor: pointer; 
+    transition: 0.3s; 
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+    background: rgba(255, 255, 255, 0.05); 
+    border: 1px solid rgba(255, 255, 255, 0.1); 
+}
+
+.nav-item:hover { background: rgba(255, 255, 255, 0.1); }
+
+/* Highlighted state for the current page */
+.nav-item.active { 
+    background: linear-gradient(90deg, #1cb5e0 0%, #000851 100%); 
+    border: none; 
+    box-shadow: 0 0 15px rgba(28, 181, 224, 0.5); 
+}
+
+/* Settings/Logout button pinned to bottom of sidebar */
+.settings-btn { 
+    margin-top: auto; 
+    padding: 15px 20px; 
+    border-radius: 15px; 
+    color: white; 
+    font-size: 14px; 
+    cursor: pointer; 
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+    background: linear-gradient(90deg, #1cb5e0 0%, #000851 100%); 
+    box-shadow: 0 0 15px rgba(28, 181, 224, 0.5); 
+}
+
+/* ==========================================
+   MAIN CONTENT AREA
+   ========================================== */
+.content-area { 
+    flex: 1; 
+    background-color: #dbe6fe; 
+    border-radius: 30px; 
+    padding: 40px; 
+    display: flex; 
+    flex-direction: column; 
+}
+
+header { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 30px; 
+}
+
+.header-title h1 { color: #000; font-size: 24px; }
+
+/* ==========================================
+   RECORDS LAYOUT (PANELS)
+   ========================================== */
+.records-layout { display: flex; gap: 20px; flex: 1; margin-bottom: 20px; }
+
+h3 { font-size: 14px; color: #000; margin-bottom: 15px; }
+
+/* Left Panel: Category Grid Styling */
+.left-panel { flex: 1.5; display: flex; flex-direction: column; }
+
+.category-grid { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    grid-template-rows: 1fr 1fr; 
+    gap: 15px; 
+    flex: 1; 
+}
+
+.cat-card { 
+    background: #b1d4fa; 
+    border-radius: 15px; 
+    padding: 20px; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.02); 
+}
+
+.cat-card h4 { font-size: 14px; color: #000; font-weight: 600; }
+
+/* Right Panel: Patient Profile Info */
+.right-panel { flex: 1; display: flex; flex-direction: column; }
+
+.patient-details-card { 
+    background: #eaffff; 
+    border-radius: 20px; 
+    padding: 20px; 
+    flex: 1; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.02); 
+    display: flex; 
+    flex-direction: column; 
+}
+
+.patient-header { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+
+.icon-circle { 
+    width: 40px; 
+    height: 40px; 
+    border-radius: 50%; 
+    border: 2px solid #5db9db; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    color: #5db9db; 
+}
+
+.patient-header h4 { font-size: 14px; color: #000; }
+
+/* Styling for data rows inside the profile card */
+.detail-row { 
+    padding: 12px 0; 
+    border-bottom: 1px solid rgba(0,0,0,0.05); 
+    display: flex; 
+    justify-content: space-between; 
+    font-size: 12px; 
+}
+
+.detail-row span { color: #555; font-weight: 500; }
+.detail-row strong { color: #000; font-weight: 600; text-align: right; }
+
+/* Styling for rows with two columns (e.g., Weight/Height) */
+.detail-row.split { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 10px; 
+    border-bottom: 1px solid rgba(0,0,0,0.05); 
+}
+
+.detail-row.split > div { display: flex; flex-direction: column; }
+.detail-row.split strong { text-align: left; margin-top: 5px; }
+.no-border { border-bottom: none !important; }
+
+/* ==========================================
+   BOTTOM STATISTICS WIDGETS
+   ========================================== */
+.bottom-stats { display: flex; gap: 20px; height: 70px; }
+
+.stat-box { 
+    flex: 1; 
+    background: #b1d4fa; 
+    border-radius: 15px; 
+    display: flex; 
+    align-items: center; 
+    padding: 0 20px; 
+    gap: 15px; 
+    font-weight: 600; 
+    font-size: 14px; 
+    color: #000; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.02); 
+}
+
+/* ==========================================
+   NOTIFICATION & PROFILE DROPDOWNS
+   ========================================== */
+.user-profile { display: flex; align-items: center; gap: 20px; }
+
+.notification-wrapper, .profile-dropdown-wrapper { 
+    position: relative; 
+    cursor: pointer; 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+}
+
+.notification-icon { font-size: 20px; color: #333; transition: 0.3s; }
+.notification-icon:hover { color: #1cb5e0; }
+
+/* Red notification dot */
+.badge { 
+    position: absolute; 
+    top: -5px; 
+    right: -5px; 
+    background: #ff4b4b; 
+    color: white; 
+    border-radius: 50%; 
+    padding: 2px 6px; 
+    font-size: 10px; 
+    font-weight: bold; 
+}
+
+.profile-info { display: flex; flex-direction: column; align-items: flex-end; }
+.profile-info .role { font-size: 12px; font-weight: 600; color: #000; }
+.profile-info .name { font-size: 10px; color: #555; }
+.avatar { font-size: 24px; color: #1cb5e0; }
+
+/* General Dropdown Menu Styling */
+.notification-dropdown, .profile-menu {
+    display: none; /* Initially hidden */
+    position: absolute;
+    top: 50px; 
+    right: 0;
+    background: white;
+    color: #333;
+    min-width: 250px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    border-radius: 12px;
+    z-index: 9999; 
+    overflow: hidden;
+    border: 1px solid #e0e0e0;
+    text-align: left;
+}
+
+/* Toggle visibility via JavaScript */
+.show-dropdown { display: block !important; }
+
+/* Dropdown Content Elements */
+.notification-dropdown h4 { 
+    padding: 12px 15px; 
+    margin: 0; 
+    background: #f8f9fa; 
+    border-bottom: 1px solid #ddd; 
+    font-size: 14px; 
+    color: #1b1e42; 
+}
+
+.notification-dropdown ul, .profile-menu ul { list-style: none; padding: 0; margin: 0; }
+
+.notification-dropdown li, .profile-menu li { 
+    padding: 12px 15px; 
+    font-size: 13px; 
+    border-bottom: 1px solid #f1f1f1; 
+    cursor: pointer; 
+    transition: background 0.2s; 
+    color: #333; 
+}
+
+.notification-dropdown li:hover, .profile-menu li:hover { background: #e2effe; }
+
+.profile-menu li i { 
+    margin-right: 10px; 
+    color: #1cb5e0; 
+    width: 15px; 
+    text-align: center; 
+}

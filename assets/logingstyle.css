@@ -1,0 +1,308 @@
+/* =============================================================
+   1. GLOBAL RESET & BASE THEME
+   ============================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+/* Basic reset to ensure consistent sizing across different browsers */
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Poppins', sans-serif; 
+}
+
+body {
+    /* Deep space radial gradient for a high-end futuristic feel */
+    background: radial-gradient(circle at 50% 30%, #1a3c9e 0%, #010314 100%);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Prevents the body from scrolling */
+    color: white;
+}
+
+/* =============================================================
+   2. LAYOUT WRAPPER & DECORATIVE ELEMENTS
+   ============================================================= */
+/* Main wrapper that holds the glass card and floating bubbles */
+.ui-wrapper { 
+    position: relative; 
+    width: 900px; 
+    max-width: 90%; 
+    height: 650px; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+}
+
+/* --- GLASS BUBBLES --- */
+/* Floating decorative spheres that sit behind and in front of the main card */
+.glass-bubble {
+    position: absolute; 
+    width: 280px; 
+    height: 280px; 
+    border-radius: 50%; 
+    z-index: 5;
+    /* Soft white radial gradient to mimic a 3D sphere */
+    background: radial-gradient(120% 120% at 30% 30%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.05) 20%, rgba(255, 255, 255, 0.01) 50%, transparent 100%);
+    backdrop-filter: blur(12px); 
+    -webkit-backdrop-filter: blur(12px);
+    /* Inset borders to simulate light hitting the edges of glass */
+    border-top: 1.5px solid rgba(255, 255, 255, 0.5); 
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
+    border-right: 1px solid transparent;
+    box-shadow: inset -20px -20px 50px rgba(0,0,0,0.2), inset 10px 10px 20px rgba(255,255,255,0.1), 0 30px 60px rgba(0,0,0,0.5);
+}
+
+.bubble-top-right { 
+    top: -50px; 
+    right: -50px; 
+    filter: drop-shadow(0 0 30px rgba(60, 120, 255, 0.3)); 
+}
+
+.bubble-bottom-left { 
+    bottom: -50px; 
+    left: -50px; 
+    width: 300px; 
+    height: 300px; 
+    filter: drop-shadow(0 0 30px rgba(60, 120, 255, 0.3)); 
+}
+
+/* =============================================================
+   3. MAIN GLASS CARD
+   ============================================================= */
+/* The primary UI card with high-intensity glassmorphism and organic border radii */
+.glass-card {
+    position: relative; 
+    z-index: 10; 
+    width: 100%; 
+    height: 100%;
+    /* Asymmetrical organic border-radius for a unique look */
+    border-radius: 120px 40px 120px 40px;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(40px); 
+    -webkit-backdrop-filter: blur(40px);
+    border: 1px solid rgba(255, 255, 255, 0.1); 
+    border-top: 1.5px solid rgba(255, 255, 255, 0.5); 
+    border-left: 1.5px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 50px 100px rgba(0, 0, 0, 0.5), inset 0 0 80px rgba(255, 255, 255, 0.02);
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: center; 
+    padding: 20px;
+}
+
+/* Typography styles */
+h1 { 
+    font-size: 2.2rem; 
+    font-weight: 500; 
+    margin-bottom: 2rem; 
+    text-align: center; 
+    letter-spacing: 0.5px; 
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.4); 
+    z-index: 20; 
+}
+
+.sub-text { 
+    font-size: 1rem; 
+    font-weight: 600; 
+    margin-bottom: 30px; 
+    color: rgba(255, 255, 255, 0.9); 
+    position: relative; 
+    z-index: 20; 
+    letter-spacing: 0.5px; 
+}
+
+/* =============================================================
+   4. PROFILE (AVATAR) SECTION
+   ============================================================= */
+.profile-container { position: relative; z-index: 20; margin-bottom: 30px; }
+
+/* The glowing ring around the profile icon */
+.profile-ring { 
+    width: 130px; 
+    height: 130px; 
+    border-radius: 50%; 
+    border: 2px solid rgba(255, 255, 255, 0.9); 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    box-shadow: 0 0 60px rgba(255, 255, 255, 0.4), inset 0 0 30px rgba(255, 255, 255, 0.2); 
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%); 
+}
+
+.profile-icon svg { 
+    width: 60px; 
+    height: 60px; 
+    stroke: white; 
+    stroke-width: 1.5; 
+    fill: none; 
+    filter: drop-shadow(0 0 8px white); 
+}
+
+/* =============================================================
+   5. FORM & INPUT STYLES
+   ============================================================= */
+.form-container { width: 100%; max-width: 600px; z-index: 20; }
+
+.input-group { 
+    width: 100%; 
+    max-width: 420px; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 20px; 
+    position: relative; 
+    z-index: 20; 
+    margin: 0 auto; 
+}
+
+.input-container { position: relative; transform: translateZ(0); }
+
+/* --- GLASS INPUT FIELD --- */
+/* A highly styled input field with a translucent glass background and inner highlights */
+.glass-input {
+    width: 100%; 
+    padding: 18px 25px 18px 50px; 
+    border-radius: 100px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.2); 
+    border-top: 1px solid rgba(255, 255, 255, 0.6); 
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    color: white; 
+    font-size: 0.95rem; 
+    outline: none; 
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    backdrop-filter: blur(10px); 
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2), inset 0 1px 2px rgba(255, 255, 255, 0.2);
+}
+
+.glass-input::placeholder { color: rgba(255, 255, 255, 0.7); font-weight: 300; }
+
+/* Interactive hover and focus states for inputs */
+.glass-input:hover { 
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.08) 100%); 
+    border-color: rgba(255, 255, 255, 0.8); 
+    box-shadow: 0 0 20px rgba(100, 150, 255, 0.4); 
+}
+
+.glass-input:focus { 
+    background: rgba(255, 255, 255, 0.2); 
+    border-color: #fff; 
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2), 0 0 30px rgba(60, 120, 255, 0.6); 
+    transform: scale(1.02); 
+}
+
+/* Icon positioning inside the input field */
+.icon { 
+    position: absolute; 
+    left: 20px; 
+    top: 50%; 
+    transform: translateY(-50%); 
+    width: 20px; 
+    height: 20px; 
+    color: white; 
+    opacity: 0.9; 
+    filter: drop-shadow(0 0 4px white); 
+    pointer-events: none; 
+}
+
+/* =============================================================
+   6. ACTION BUTTONS & FOOTER
+   ============================================================= */
+.submit-btn {
+    width: 100%; 
+    padding: 15px; 
+    border-radius: 50px; 
+    background: white; 
+    color: #1a3c9e;
+    font-weight: 600; 
+    font-size: 1rem; 
+    border: none; 
+    cursor: pointer; 
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+    transition: 0.3s; 
+    margin-top: 10px;
+}
+
+.submit-btn:hover { 
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.6); 
+    transform: scale(1.02); 
+}
+
+.footer { 
+    margin-top: 25px; 
+    font-size: 0.9rem; 
+    color: #ccc; 
+    position: relative; 
+    z-index: 20; 
+}
+
+.footer a { 
+    color: white; 
+    text-decoration: none; 
+    font-weight: 700; 
+    text-shadow: 0 0 10px rgba(255,255,255,0.4); 
+    cursor: pointer; 
+    transition: 0.3s; 
+}
+
+.footer a:hover { text-shadow: 0 0 20px rgba(255,255,255,0.8); }
+
+/* =============================================================
+   7. REGISTRATION SPECIFIC STYLES
+   ============================================================= */
+/* Grid layout for arranging registration form fields side-by-side */
+.form-grid { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 15px; 
+    margin-bottom: 20px; 
+}
+
+.full-width { grid-column: span 2; }
+
+/* Custom styled dropdown select for glass UI */
+select.glass-input { 
+    appearance: none; 
+    -moz-appearance: none; 
+    -webkit-appearance: none; 
+    cursor: pointer; 
+}
+
+select.glass-input option { background: #010314; color: white; }
+
+/* --- ROLE TOGGLE SELECTOR --- */
+/* Custom UI for selecting between 'Doctor' and 'Patient' roles */
+.role-selector {
+    display: flex; 
+    justify-content: center; 
+    gap: 15px; 
+    margin-bottom: 25px;
+    background: rgba(255, 255, 255, 0.1); 
+    padding: 5px; 
+    border-radius: 50px;
+    border: 1px solid rgba(255,255,255,0.2); 
+    width: fit-content; 
+    z-index: 20;
+}
+
+.role-btn {
+    background: transparent; 
+    border: none; 
+    color: rgba(255, 255, 255, 0.7);
+    padding: 10px 25px; 
+    border-radius: 30px; 
+    cursor: pointer;
+    font-weight: 500; 
+    transition: 0.3s;
+}
+
+/* Style for the currently active role button */
+.role-btn.active { 
+    background: white; 
+    color: #1a3c9e; 
+    box-shadow: 0 0 15px rgba(255,255,255,0.5); 
+}

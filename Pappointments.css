@@ -1,0 +1,303 @@
+/* =============================================================
+   1. RESET & GLOBAL VARIABLES
+   ============================================================= */
+/* Resetting default margins and padding for all elements */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Page body styling with a deep blue background and centered content */
+body {
+    background-color: #2b2f5c; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* =============================================================
+   2. MAIN LAYOUT CONTAINER
+   ============================================================= */
+/* Main frame containing the sidebar and content area */
+.dashboard-container {
+    display: flex;
+    width: 100%;
+    max-width: 1200px;
+    background: #1b1e42; /* Matches the sidebar color */
+    border-radius: 35px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    overflow: hidden;
+    height: 90vh; /* Responsive height relative to the viewport */
+}
+
+/* =============================================================
+   3. SIDEBAR NAVIGATION
+   ============================================================= */
+.sidebar {
+    width: 280px;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    color: white;
+    background: #1b1e42;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    list-style: none; /* Removing bullet points */
+}
+
+.nav-links li {
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: inset 0 0 10px rgba(255,255,255,0.05);
+    transition: 0.3s;
+    color: white;
+}
+
+/* Active Menu Item & Hover Effects */
+.nav-links li.active, .nav-links li:hover {
+    background: #1eb2ff;
+    border: 2px solid #75d4ff;
+    box-shadow: 0 0 15px rgba(30, 178, 255, 0.5);
+    color: white;
+}
+
+.spacer {
+    flex-grow: 1; /* Pushes subsequent elements to the bottom */
+}
+
+/* Settings and Logout Button Styles */
+.settings-btn, .logout-btn {
+    padding: 15px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    text-align: left;
+    margin-top: auto;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: transparent;
+    color: white;
+    transition: 0.3s;
+}
+
+/* Red alert style for Logout on hover */
+.logout-btn:hover {
+    background: #ff4b4b; 
+    border-color: #ff7676;
+    box-shadow: 0 0 15px rgba(255, 75, 75, 0.5);
+    color: white;
+}
+
+/* =============================================================
+   4. MAIN CONTENT AREA (RIGHT PANEL)
+   ============================================================= */
+.main-content {
+    flex-grow: 1;
+    background: #e2effe; /* Light blue/white content area */
+    border-radius: 35px;
+    padding: 40px;
+    margin: 10px 10px 10px 0; /* Creates space around the inner content */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 28px;
+    color: #1b1e42;
+}
+
+.header-right {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+/* User profile pill in header */
+.user-profile {
+    background: #c3defb;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #1b1e42;
+}
+
+/* Booking Action Button */
+.book-btn {
+    background: #1eb2ff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(30, 178, 255, 0.4);
+    transition: 0.3s;
+}
+
+.book-btn:hover {
+    background: #009cf0;
+}
+
+/* =============================================================
+   5. APPOINTMENTS LIST & CARDS
+   ============================================================= */
+.appointments-list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 10px;
+    height: 100%;
+    overflow-y: auto; /* Enable vertical scrolling */
+    padding-right: 10px;
+}
+
+/* Custom Scrollbar Styling */
+.appointments-list-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.appointments-list-container::-webkit-scrollbar-thumb {
+    background: #1eb2ff; 
+    border-radius: 10px;
+}
+
+/* Large Appointment Card Layout */
+.appointment-card-large {
+    display: flex;
+    align-items: center;
+    background: #eaf3fd;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: inset 0 0 5px rgba(255,255,255,0.5), 0 4px 10px rgba(0,0,0,0.02);
+    border: 1px dashed rgba(30, 178, 255, 0.3);
+    transition: transform 0.2s ease-in-out;
+}
+
+.appointment-card-large:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(30, 178, 255, 0.15);
+}
+
+.circle-large {
+    width: 70px;
+    height: 70px;
+    background: #1eb2ff;
+    border-radius: 50%;
+    margin-right: 25px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(30, 178, 255, 0.4);
+}
+
+.appointment-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #333;
+}
+
+.appointment-details h3 {
+    font-size: 18px;
+    margin-bottom: 5px;
+    color: #000;
+}
+
+/* =============================================================
+   6. MODAL & FORM STYLES (POPUP)
+   ============================================================= */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #e2effe;
+    padding: 30px;
+    border-radius: 20px;
+    width: 400px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #333;
+    cursor: pointer;
+}
+
+.close:hover { color: red; }
+
+.input-group { margin-bottom: 15px; }
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    outline: none;
+}
+
+/* Form Submission Button */
+.submit-btn {
+    width: 100%;
+    padding: 12px;
+    background: #1b1e42;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.submit-btn:hover { background: #2b2f5c; }

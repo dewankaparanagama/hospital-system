@@ -1,0 +1,210 @@
+/* =============================================================
+   1. GLOBAL RESET & BASE STYLES
+   ============================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Background setup with centering for the main dashboard dashboard */
+body {
+    background-color: #2b2f5c; /* Deep blue theme background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* =============================================================
+   2. MAIN LAYOUT CONTAINER
+   ============================================================= */
+.dashboard-container {
+    display: flex;
+    width: 100%;
+    max-width: 1200px;
+    background: #1b1e42; /* Primary container background */
+    border-radius: 35px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    overflow: hidden;
+    height: 90vh; 
+}
+
+/* =============================================================
+   3. SIDEBAR NAVIGATION
+   ============================================================= */
+.sidebar {
+    width: 280px;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    color: white;
+    background: #1b1e42;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+.nav-links { list-style: none; }
+
+/* Styling for individual navigation items */
+.nav-links li {
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: inset 0 0 10px rgba(255,255,255,0.05);
+    transition: 0.3s;
+    color: white;
+}
+
+/* Highlight style for active page or hover state */
+.nav-links li.active, .nav-links li:hover {
+    background: #1eb2ff;
+    border: 2px solid #75d4ff;
+    box-shadow: 0 0 15px rgba(30, 178, 255, 0.5);
+}
+
+/* Spacer to push buttons to the bottom of the sidebar */
+.spacer { flex-grow: 1; }
+
+.settings-btn, .logout-btn {
+    padding: 15px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    text-align: left;
+    margin-top: auto;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: transparent;
+    color: white;
+    transition: 0.3s;
+}
+
+/* Alert style for Logout button on hover */
+.logout-btn:hover {
+    background: #ff4b4b; /* Vibrant red for alerts */
+    border-color: #ff7676;
+    box-shadow: 0 0 15px rgba(255, 75, 75, 0.5);
+    color: white;
+}
+
+/* =============================================================
+   4. MAIN CONTENT AREA (RIGHT PANEL)
+   ============================================================= */
+.main-content {
+    flex-grow: 1;
+    background: #e2effe; /* Light blue/grey panel */
+    border-radius: 35px;
+    padding: 40px;
+    margin: 10px 10px 10px 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 28px;
+    color: #1b1e42;
+}
+
+/* Header User Profile Badge */
+.user-profile {
+    background: #c3defb;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #1b1e42;
+}
+
+/* =============================================================
+   5. MEDICAL RECORDS GRID
+   ============================================================= */
+/* Responsive grid for displaying record folders in two columns */
+.records-grid-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 Column layout */
+    gap: 20px;
+    overflow-y: auto; /* Enable vertical scrolling */
+    height: 100%;
+    padding-right: 10px;
+    padding-bottom: 20px;
+}
+
+/* Custom Scrollbar styling for the records area */
+.records-grid-container::-webkit-scrollbar { width: 6px; }
+.records-grid-container::-webkit-scrollbar-thumb { background: #1eb2ff; border-radius: 10px; }
+
+/* Individual Record Folder Card styling */
+.record-card {
+    background: #eaf3fd; /* Inset card light blue */
+    border-radius: 20px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 160px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 0 5px rgba(255,255,255,0.5), 0 4px 10px rgba(0,0,0,0.02);
+}
+
+/* Lift effect on hover */
+.record-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(30, 178, 255, 0.15);
+    background: #e0effc;
+}
+
+.record-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.record-header h3 {
+    font-size: 16px;
+    color: #1b1e42;
+    font-weight: 600;
+}
+
+.record-footer {
+    display: flex;
+    justify-content: flex-end; /* Align navigation arrow to the right */
+}
+
+.arrow-icon {
+    font-size: 18px;
+    color: #1b1e42;
+    font-weight: bold;
+}

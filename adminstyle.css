@@ -1,0 +1,458 @@
+/* ==========================================
+   RESET & GLOBAL VARIABLES
+   ========================================== */
+/* Reset default browser margins, padding, and set box-sizing for consistent layout across all elements */
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Poppins', sans-serif; 
+}
+
+/* Define global CSS variables for easy theme and color management */
+:root {
+    /* Background Colors */
+    --bg-deep-blue: #141446;
+    --sidebar-glass: rgba(255, 255, 255, 0.05);
+    --main-panel-bg: #e0e7ff;
+    
+    /* Interactive & Accent Colors */
+    --btn-blue: #0ea5e9;
+    --btn-cyan: #06b6d4;
+    --card-blue: #bfdbfe;
+    
+    /* Text Colors */
+    --text-dark: #1e293b;
+    --text-muted: #64748b;
+    
+    /* UI Effects (Borders, Shadows, Radius) */
+    --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+    --highlight-border: 1px solid rgba(255, 255, 255, 0.4);
+    --glass-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    --border-radius-main: 40px;
+}
+
+/* ==========================================
+   BODY LAYOUT
+   ========================================== */
+/* Full screen centering with hidden overflow to prevent unnecessary scrollbars */
+body {
+    height: 100vh;
+    width: 100%;
+    background-color: var(--bg-deep-blue);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* ==========================================
+   MAIN DASHBOARD WRAPPER
+   ========================================== */
+/* The main container holding the sidebar and content area, featuring a glassmorphic effect */
+.dashboard-container {
+    width: 95%;
+    max-width: 1400px;
+    height: 92vh;
+    background: rgba(20, 20, 50, 0.5);
+    border-radius: var(--border-radius-main);
+    display: flex;
+    padding: 20px;
+    gap: 25px;
+    box-shadow: 0 0 60px rgba(0,0,0,0.5);
+}
+
+/* ==========================================
+   SIDEBAR NAVIGATION
+   ========================================== */
+/* Left navigation panel with a blurred glass effect and gradient background */
+.sidebar {
+    width: 280px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(20, 20, 60, 0.9) 100%);
+    backdrop-filter: blur(25px);
+    border: var(--glass-border);
+    border-top: var(--highlight-border);
+    border-radius: 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    z-index: 10;
+}
+
+/* Healthcare Brand Logo/Title styling */
+.brand-title {
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 50px;
+    text-transform: uppercase;
+}
+
+/* Navigation Links Container */
+.nav-menu { 
+    width: 100%; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 15px; 
+    flex: 1; 
+}
+
+/* Individual Navigation Item styling */
+.nav-item {
+    width: 100%; 
+    padding: 14px 25px; 
+    border-radius: 18px; 
+    color: #cbd5e1;
+    text-decoration: none; 
+    font-size: 14px; 
+    font-weight: 500; 
+    display: flex;
+    align-items: center; 
+    gap: 15px; 
+    border: 1px solid transparent; 
+    transition: 0.3s;
+}
+
+/* Hover effect for navigation links */
+.nav-item:hover { 
+    background: rgba(255, 255, 255, 0.1); 
+    color: #ffffff; 
+}
+
+/* Highlight style for the currently active navigation page */
+.nav-item.active {
+    background: var(--btn-blue); 
+    color: #ffffff;
+    box-shadow: 0 0 20px rgba(14, 165, 233, 0.4); 
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* Styling for non-active navigation items */
+.nav-item:not(.active) { 
+    border: 1px solid rgba(255, 255, 255, 0.08); 
+    background: rgba(255, 255, 255, 0.02); 
+}
+
+/* Fixed width for icons to keep text aligned perfectly */
+.nav-icon { 
+    width: 20px; 
+    text-align: center; 
+}
+
+/* Logout / Settings Button pinned to the bottom of the sidebar */
+.btn-settings {
+    width: 100%; 
+    margin-top: auto; 
+    background: var(--btn-blue); 
+    color: white;
+    border: none; 
+    padding: 14px; 
+    border-radius: 18px; 
+    font-weight: 600; 
+    cursor: pointer;
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    gap: 8px;
+    box-shadow: 0 5px 20px rgba(14, 165, 233, 0.3); 
+    transition: 0.2s;
+}
+
+/* Lift effect on hover for the settings button */
+.btn-settings:hover { 
+    transform: translateY(-2px); 
+}
+
+/* ==========================================
+   MAIN CONTENT AREA
+   ========================================== */
+/* The light-colored area on the right displaying the actual page content */
+.main-content {
+    flex: 1; 
+    background: var(--main-panel-bg); 
+    border-radius: 35px;
+    padding: 40px 50px; 
+    display: flex; 
+    flex-direction: column; 
+    overflow-y: auto; /* Allows scrolling if content is too long */
+}
+
+/* Header container inside main content */
+.content-header { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 40px; 
+}
+
+/* Main Page Title */
+.page-title { 
+    font-size: 32px; 
+    font-weight: 700; 
+    color: #000; 
+    font-family: 'Inter', sans-serif; 
+}
+
+/* Old User Profile Indicator (If still used anywhere) */
+.user-profile {
+    background: #dbeafe; 
+    padding: 8px 15px; 
+    border-radius: 50px; 
+    display: flex;
+    align-items: center; 
+    gap: 15px;
+}
+.user-avatar {
+    width: 35px; 
+    height: 35px; 
+    background: #bfdbfe; 
+    border-radius: 50%;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+}
+
+/* ==========================================
+   STATISTICS GRID (DASHBOARD CARDS)
+   ========================================== */
+/* Grid layout for displaying summary cards */
+.stats-grid { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    grid-template-rows: 1fr 1fr; 
+    gap: 30px; 
+    flex: 1; 
+}
+
+/* Individual Stat Card */
+.stat-card {
+    background: var(--card-blue); 
+    border-radius: 25px; 
+    padding: 30px; 
+    display: flex;
+    justify-content: space-between; 
+    align-items: flex-start; 
+    position: relative;
+    overflow: hidden; 
+    transition: transform 0.3s ease;
+}
+
+/* Hover lift effect for cards */
+.stat-card:hover { 
+    transform: translateY(-5px); 
+}
+
+/* Title and Icon inside the stat cards */
+.card-title { 
+    font-family: 'Inter', sans-serif; 
+    font-weight: 600; 
+    color: var(--text-dark); 
+}
+.card-icon { 
+    font-size: 40px; 
+    color: #60a5fa; 
+}
+
+/* Top-left to bottom-right gloss reflection effect on the cards */
+.stat-card::after {
+    content: ''; 
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 100%);
+    pointer-events: none;
+}
+
+/* ==========================================
+   DOCTOR / PATIENT SECTIONS & GRIDS
+   ========================================== */
+/* Wrapper for different sections in the dashboard */
+.section-wrapper { 
+    margin-bottom: 40px; 
+}
+
+/* Header inside a specific section */
+.section-header { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 20px; 
+}
+.section-title { 
+    font-size: 18px; 
+    font-weight: 700; 
+    color: var(--text-dark); 
+    font-family: 'Inter', sans-serif; 
+}
+
+/* 'Add New' or 'View All' Button */
+.btn-add-new {
+    background: var(--btn-blue); 
+    color: white; 
+    border: none; 
+    padding: 10px 25px;
+    border-radius: 15px; 
+    font-weight: 600; 
+    font-size: 13px; 
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(14, 165, 233, 0.3); 
+    display: flex; 
+    align-items: center; 
+    gap: 8px; 
+    transition: 0.2s;
+}
+.btn-add-new:hover { 
+    transform: translateY(-2px); 
+}
+
+/* Different grid layouts for displaying cards */
+.cards-grid-3 { 
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 25px; 
+}
+.cards-grid-2 { 
+    display: grid; 
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 25px; 
+    width: 66%; 
+}
+
+/* Styling for specific information cards (e.g., Doctor specializations) */
+.info-card {
+    background: var(--card-blue); 
+    height: 180px; 
+    border-radius: 20px; 
+    padding: 25px;
+    transition: transform 0.3s ease; 
+    cursor: pointer; 
+    position: relative; 
+    overflow: hidden;
+}
+.info-card:hover { 
+    transform: translateY(-5px); 
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05); 
+}
+.card-label { 
+    font-size: 12px; 
+    font-weight: 600; 
+    color: var(--text-dark); 
+    font-family: 'Inter', sans-serif; 
+}
+
+/* Gloss reflection effect on info cards */
+.info-card::after {
+    content: ''; 
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 100%);
+    pointer-events: none;
+}
+
+/* ==========================================
+   HEADER ACTIONS (Notification & Profile)
+   ========================================== */
+/* Container holding the notification bell and profile pill */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Notification Bell Button Styling */
+.notification-btn {
+    position: relative;
+    width: 45px;
+    height: 45px;
+    background: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+}
+.notification-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+.notification-btn i {
+    font-size: 20px;
+    color: #475569;
+}
+
+/* Red indicator dot for new notifications */
+.notify-badge {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 10px;
+    height: 10px;
+    background: #ef4444;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+}
+
+/* User Profile Pill Styling (Clickable to open menu) */
+.user-pill {
+    background: #ffffff;
+    padding: 8px 15px 8px 20px;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+.user-pill:hover {
+    border-color: #bfdbfe;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+/* Inner elements of the User Pill */
+.u-info { 
+    text-align: right; 
+}
+.u-name { 
+    display: block; 
+    font-size: 14px; 
+    font-weight: 700; 
+    color: #1e293b; 
+}
+.u-role { 
+    display: block; 
+    font-size: 11px; 
+    color: #64748b; 
+    font-weight: 500; 
+}
+.u-avatar {
+    width: 40px; 
+    height: 40px; 
+    background: #e0e7ff; 
+    border-radius: 50%;
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    color: #4f46e5; 
+    font-size: 16px;
+}
+
+/* Small down arrow next to the avatar */
+.dropdown-arrow {
+    color: #94a3b8;
+    font-size: 12px;
+    margin-left: 5px;
+}
